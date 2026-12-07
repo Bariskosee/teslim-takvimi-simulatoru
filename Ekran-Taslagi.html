@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TNC Software 32. Dönem Teslim Takvimi Simülatörü ekran taslağı">
+  <title>Teslim Takvimi Simülatörü · Ekran Taslağı</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f5f6f3;
+      --surface: #fff;
+      --ink: #152c27;
+      --muted: #4b625b;
+      --deep: #12352d;
+      --teal: #19644e;
+      --teal-light: #e5f2ed;
+      --rule: #d4ded7;
+      --deadline: #923c22;
+      --deadline-light: #f9ede4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 1rem / 1.55 system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 3px;
+    }
+    .wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 1;
+      padding: 0.65rem 1rem;
+      background: var(--surface);
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: none; }
+    header { border-bottom: 1px solid var(--rule); background: var(--surface); }
+    header .wrap {
+      min-height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .identity { display: flex; align-items: center; gap: 0.7rem; font-weight: 750; }
+    .mark {
+      display: grid;
+      grid-template-columns: repeat(2, 0.3rem);
+      gap: 0.2rem;
+      place-content: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.5rem;
+      background: var(--deep);
+    }
+    .mark i { width: 0.3rem; height: 0.3rem; border-radius: 1px; background: #c8e7d7; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      font-size: 0.94rem;
+    }
+    nav a:hover, .course-card:hover h3 { color: var(--teal); }
+    main { padding-block: 2rem 3rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.44fr);
+      align-items: end;
+      gap: 1.6rem;
+      padding: clamp(1.2rem, 4.4vw, 3.25rem);
+      border-radius: 1.15rem;
+      background: var(--deep);
+      color: #fff;
+    }
+    .hero h1 {
+      margin: 0.3rem 0 0;
+      font-size: clamp(2rem, 4.5vw, 3.75rem);
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+    }
+    .hero p { margin: 0; color: #daece1; }
+    .hero h1 + p { margin-top: 0.8rem; max-width: 43ch; }
+    .deadline {
+      padding: 0.9rem 1.15rem;
+      border: 1px solid #54786a;
+      border-radius: 0.7rem;
+    }
+    .deadline time { display: block; margin-top: 0.12rem; font-size: 1.25rem; font-weight: 750; }
+    .deadline b { font-weight: 550; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      margin: 0.75rem 0 0;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: 0.85rem;
+      overflow: hidden;
+    }
+    .summary-grid div { padding: 0.95rem 1.2rem; background: var(--surface); }
+    .summary-grid dt { color: var(--muted); font-size: 0.88rem; }
+    .summary-grid dd { margin: 0.1rem 0 0; font-size: 1.35rem; font-weight: 750; }
+    section { margin-top: 2.2rem; }
+    h2 { margin: 0; font-size: clamp(1.35rem, 2.7vw, 1.85rem); letter-spacing: -0.035em; }
+    h3, p { margin-top: 0; }
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.8rem;
+    }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .course-card {
+      display: grid;
+      grid-template-rows: 1fr auto auto;
+      gap: 0.45rem;
+      padding: 0.95rem 1rem;
+      text-decoration: none;
+    }
+    .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 0.75rem; }
+    .course-card:hover { border-color: var(--teal); }
+    .course-card h3 { margin: 0; font-size: 1.04rem; line-height: 1.35; }
+    .course-card span { color: var(--muted); font-size: 0.86rem; }
+    progress { width: 100%; height: 0.35rem; accent-color: var(--teal); }
+    .schedule { --date-columns: repeat(7, minmax(0, 1fr)); padding: 0.75rem 1rem; }
+    .schedule-head, .timeline-row {
+      display: grid;
+      grid-template-columns: minmax(13rem, 1fr) minmax(0, 1.4fr);
+      align-items: center;
+      gap: 1.1rem;
+      padding: 0.56rem 0;
+    }
+    .schedule-head { color: var(--muted); font-size: 0.88rem; }
+    .timeline-row { min-height: 3.8rem; border-top: 1px solid var(--rule); }
+    .task-name { margin: 0; font-weight: 680; }
+    .task-meta { margin: 0; color: var(--muted); font-size: 0.85rem; }
+    .day-grid, .track { display: grid; grid-template-columns: var(--date-columns); }
+    .day-grid time { text-align: center; align-content: center; border-radius: 0.3rem; }
+    .day-grid .due {
+      padding: 0.5rem;
+      color: var(--deadline);
+      background: var(--deadline-light);
+    }
+    .track {
+      min-height: 2rem;
+      border-radius: 0.35rem;
+      background: repeating-linear-gradient(
+        to right,
+        var(--rule) 0 1px,
+        #f5f8f6 1px calc(100% / 7)
+      );
+    }
+    .track::before {
+      content: "";
+      grid-area: 1 / 7 / 2 / 8;
+      background: var(--deadline-light);
+      border-left: 1px solid #ddb49f;
+      border-radius: 0 0.35rem 0.35rem 0;
+    }
+    .bar {
+      grid-area: 1 / var(--from) / 2 / var(--to);
+      min-height: 0.85rem;
+      align-self: center;
+      margin-inline: 3px;
+      border-radius: 0.22rem;
+      background: var(--teal);
+    }
+    .shared .bar { background: var(--deep); }
+    details { margin-top: 0.6rem; }
+    summary { padding: 0.7rem 1rem; cursor: pointer; font-weight: 680; }
+    .form-draft {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.9rem 1.2rem;
+      padding: 0.8rem 1rem 1rem;
+      border-top: 1px solid var(--rule);
+    }
+    .form-draft label { font-weight: 680; }
+    .form-draft input {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 0.25rem;
+      padding: 0.55rem 0.6rem;
+      border: 1px solid #82978e;
+      border-radius: 0.35rem;
+      background: #f8faf8;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 400;
+    }
+    .delivery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+    .delivery-card { padding: 1rem; }
+    .delivery-card:target { border-color: var(--teal); outline: 2px solid var(--teal); }
+    .delivery-card h3 { margin-bottom: 0.25rem; font-size: 1.04rem; }
+    .delivery-card ul { list-style: none; margin: 0; padding: 0; }
+    .delivery-card li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 0.65rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .delivery-card li:last-child { border-bottom: 0; padding-bottom: 0.12rem; }
+    .delivery-card strong { display: block; line-height: 1.35; }
+    .delivery-card small { display: block; margin-top: 0.16rem; color: var(--muted); font-size: 0.84rem; }
+    .state {
+      border-radius: 1rem;
+      padding: 0.5rem 0.65rem;
+      color: var(--muted);
+      background: #eef2ef;
+      white-space: nowrap;
+      font-size: 0.77rem;
+      font-weight: 680;
+    }
+    .verified { color: #15523e; background: var(--teal-light); }
+    footer { padding: 1rem 0 1.4rem; border-top: 1px solid var(--rule); color: var(--muted); }
+    footer p { margin: 0; }
+
+    @media (max-width: 850px) {
+      .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 2rem); }
+      header .wrap { flex-wrap: wrap; gap: 0; padding-top: 0.75rem; }
+      nav { width: 100%; }
+      main { padding-block: 1rem 2rem; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .summary-grid div { padding: 0.75rem; }
+      .summary-grid dd { font-size: 1rem; }
+      .summary-grid dt { font-size: 0.78rem; }
+      .course-card { padding: 0.75rem; }
+      .course-card h3 { font-size: 0.92rem; overflow-wrap: anywhere; }
+      .timeline-row { display: block; }
+      .schedule-head, .track { display: none; }
+      .schedule-head + .timeline-row { border-top: 0; }
+      .delivery-grid, .form-draft { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 360px) {
+      .course-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Ana içeriğe geç</a>
+  <header>
+    <div class="wrap">
+      <div class="identity">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        TNC Software · 32. Dönem
+      </div>
+      <nav aria-label="Plan bölümleri">
+        <a href="#egitimler">Eğitimler</a>
+        <a href="#takvim">Görev takvimi</a>
+        <a href="#teslim">Teslim kontrolü</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="hero">
+      <div>
+        <p>Ekran taslağı · Örnek plan</p>
+        <h1>Teslim Takvimi</h1>
+        <p>Dört eğitimin görevlerini planla, dosya ve bağlantılarını tek yerden kontrol et.</p>
+      </div>
+      <div class="deadline">
+        <p>Resmî son teslim</p>
+        <time datetime="2026-12-14T23:59:00+03:00">14 Aralık 2026 <b>· 23.59</b></time>
+      </div>
+    </div>
+
+    <dl class="summary-grid" aria-label="Örnek plan özeti">
+      <div><dt>Tahmini bitiş</dt><dd><time datetime="2026-12-13">13 Aralık</time></dd></div>
+      <div><dt>Teslim payı</dt><dd>1 gün</dd></div>
+      <div><dt>Kontrol edilen alanlar</dt><dd>3 / 8</dd></div>
+    </dl>
+
+    <section aria-labelledby="egitimler">
+      <div class="section-heading"><h2 id="egitimler">Eğitimler</h2></div>
+      <div class="course-grid">
+        <a class="card course-card" href="#python-alanlari">
+          <h3>Basitleştirilmiş Python</h3>
+          <span>3 / 3 alan kontrol edildi</span>
+          <progress value="3" max="3" aria-label="Python teslim hazırlığı"></progress>
+        </a>
+        <a class="card course-card" href="#web-alanlari">
+          <h3>Web Geliştirme ve Yapay Zeka</h3>
+          <span>0 / 3 alan kontrol edildi</span>
+          <progress value="0" max="3" aria-label="Web teslim hazırlığı"></progress>
+        </a>
+        <a class="card course-card" href="#icerik-alanlari">
+          <h3>Yapay Zeka ile İçerik Üretimi</h3>
+          <span>0 / 1 alan kontrol edildi</span>
+          <progress value="0" max="1" aria-label="İçerik üretimi teslim hazırlığı"></progress>
+        </a>
+        <a class="card course-card" href="#ml-alanlari">
+          <h3>Makine ve Derin Öğrenme Uygulamaları</h3>
+          <span>0 / 1 alan kontrol edildi</span>
+          <progress value="0" max="1" aria-label="Makine öğrenmesi teslim hazırlığı"></progress>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="takvim">
+      <div class="section-heading">
+        <h2 id="takvim">Görev takvimi</h2>
+        <p>8–14 Aralık 2026</p>
+      </div>
+      <div class="schedule card">
+        <div class="schedule-head" aria-hidden="true">
+          <span>Görev</span>
+          <div class="day-grid">
+            <time datetime="2026-12-08">8</time>
+            <time datetime="2026-12-09">9</time>
+            <time datetime="2026-12-10">10</time>
+            <time datetime="2026-12-11">11</time>
+            <time datetime="2026-12-12">12</time>
+            <time datetime="2026-12-13">13</time>
+            <time class="due" datetime="2026-12-14">14</time>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div><p class="task-name">Rapor ve sunumu gözden geçir</p><p class="task-meta">Python · 8 Aralık</p></div>
+          <div class="track" aria-hidden="true"><span class="bar" style="--from:1;--to:2"></span></div>
+        </div>
+        <div class="timeline-row">
+          <div><p class="task-name">Arayüz ve görev takvimini geliştir</p><p class="task-meta">Web · 8–10 Aralık</p></div>
+          <div class="track" aria-hidden="true"><span class="bar" style="--from:1;--to:4"></span></div>
+        </div>
+        <div class="timeline-row">
+          <div><p class="task-name">Marka ve içerik planını hazırla</p><p class="task-meta">İçerik Üretimi · 8–9 Aralık</p></div>
+          <div class="track" aria-hidden="true"><span class="bar" style="--from:1;--to:3"></span></div>
+        </div>
+        <div class="timeline-row">
+          <div><p class="task-name">Veriyi hazırla ve modeli değerlendir</p><p class="task-meta">Makine ve Derin Öğrenme · 8–10 Aralık</p></div>
+          <div class="track" aria-hidden="true"><span class="bar" style="--from:1;--to:4"></span></div>
+        </div>
+        <div class="timeline-row">
+          <div><p class="task-name">Canva sunumunu hazırla</p><p class="task-meta">İçerik Üretimi · 10–12 Aralık</p></div>
+          <div class="track" aria-hidden="true"><span class="bar" style="--from:3;--to:6"></span></div>
+        </div>
+        <div class="timeline-row">
+          <div><p class="task-name">Mobil test ve yayın</p><p class="task-meta">Web · 11–12 Aralık</p></div>
+          <div class="track" aria-hidden="true"><span class="bar" style="--from:4;--to:6"></span></div>
+        </div>
+        <div class="timeline-row">
+          <div><p class="task-name">Raporu ve kod bağlantısını doğrula</p><p class="task-meta">Makine ve Derin Öğrenme · 11–12 Aralık</p></div>
+          <div class="track" aria-hidden="true"><span class="bar" style="--from:4;--to:6"></span></div>
+        </div>
+        <div class="timeline-row shared">
+          <div><p class="task-name">Dört envanterin son kontrolü</p><p class="task-meta">Ortak görev · 13 Aralık</p></div>
+          <div class="track" aria-hidden="true"><span class="bar" style="--from:6;--to:7"></span></div>
+        </div>
+      </div>
+      <details class="card">
+        <summary>Görev düzenleme formu taslağı</summary>
+        <div class="form-draft">
+          <label>Görev adı <input value="Mobil test ve yayın" readonly></label>
+          <label>Eğitim <input value="Web Geliştirme ve Yapay Zeka" readonly></label>
+          <label>Süre (takvim günü) <input type="number" min="1" value="2" readonly></label>
+          <label>Önce tamamlanması gereken görevler <input value="Arayüz ve görev takvimini geliştir" readonly></label>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="teslim">
+      <div class="section-heading">
+        <h2 id="teslim">Teslim kontrolü</h2>
+        <p>Resmî formdaki sekiz proje alanı</p>
+      </div>
+      <div class="delivery-grid">
+        <article id="python-alanlari" class="card delivery-card" aria-labelledby="python-baslik">
+          <h3 id="python-baslik">Basitleştirilmiş Python</h3>
+          <ul>
+            <li data-requirement="python-report">
+              <div><strong>Rapor</strong><small>PDF veya DOCX · En fazla 1 GB</small></div>
+              <span class="state verified">Kontrol edildi</span>
+            </li>
+            <li data-requirement="python-slides">
+              <div><strong>Sunum</strong><small>PPTX · En fazla 10 MB</small></div>
+              <span class="state verified">Kontrol edildi</span>
+            </li>
+            <li data-requirement="python-colab">
+              <div><strong>Colab not defteri</strong><small>Görüntüleme bağlantısı</small></div>
+              <span class="state verified">Kontrol edildi</span>
+            </li>
+          </ul>
+        </article>
+
+        <article id="web-alanlari" class="card delivery-card" aria-labelledby="web-baslik">
+          <h3 id="web-baslik">Web Geliştirme ve Yapay Zeka</h3>
+          <ul>
+            <li data-requirement="web-live">
+              <div><strong>Canlı site</strong><small>Yayımlanmış uygulama bağlantısı</small></div>
+              <span class="state">Kontrol edilecek</span>
+            </li>
+            <li data-requirement="web-screenshot">
+              <div><strong>Ekran görüntüsü</strong><small>Tek görsel veya PDF · En fazla 1 GB</small></div>
+              <span class="state">Kontrol edilecek</span>
+            </li>
+            <li data-requirement="web-github">
+              <div><strong>GitHub deposu</strong><small>Herkese açık depo bağlantısı</small></div>
+              <span class="state">Kontrol edilecek</span>
+            </li>
+          </ul>
+        </article>
+
+        <article id="icerik-alanlari" class="card delivery-card" aria-labelledby="icerik-baslik">
+          <h3 id="icerik-baslik">Yapay Zeka ile İçerik Üretimi</h3>
+          <ul>
+            <li data-requirement="content-canva">
+              <div><strong>Canva sunumu</strong><small>Görüntüleme bağlantısı</small></div>
+              <span class="state">Kontrol edilecek</span>
+            </li>
+          </ul>
+        </article>
+
+        <article id="ml-alanlari" class="card delivery-card" aria-labelledby="ml-baslik">
+          <h3 id="ml-baslik">Makine ve Derin Öğrenme Uygulamaları</h3>
+          <ul>
+            <li data-requirement="ml-report">
+              <div><strong>Proje raporu</strong><small>PDF veya belge · En fazla 1 GB · Kod bağlantısı raporun içinde</small></div>
+              <span class="state">Kontrol edilecek</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="wrap">TNC 32. Dönem · Görev tarihleri ve kontrol işaretleri taslak için hazırlanmış örnek verilerdir.</p>
+  </footer>
+</body>
+</html>
